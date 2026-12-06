@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+ <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="/images/hot-pepper-512.png" />
+  <title>Paprika - <%= version %></title>
+
+  <script src="/node_modules/jquery/dist/jquery.min.js"></script>
+  <link rel="stylesheet" href="/node_modules/jquery-ui-dist/jquery-ui.min.css">
+  <script src="/node_modules/jquery-ui-dist/jquery-ui.min.js"></script>
+  <script type="text/javascript" src="/lib/jquery-timing-20130929/jquery-timing.min.js"></script>
+  <script type="text/javascript" src="/lib/jquery-connections-gh-pages/jquery.connections.js"></script>
+  <script src="/node_modules/jquery-toast-plugin/dist/jquery.toast.min.js"></script>
+
+  <link rel="stylesheet" href="/node_modules/jquery-toast-plugin/dist/jquery.toast.min.css">
+
+  <link rel="stylesheet" type="text/css" href="/lib/idref-subModal/subModal.css" />
+  <script src="/lib/idref-subModal/subModal.js" type="text/javascript"></script>
+  <script  type="module" src="/lib/idref-formulaire/formulaire.js" type="text/javascript"></script>
+
+</head>
+
+<body>
+    <!-- global div to get a modal style for dialog boxes, popups, etc -->
+    <div id="veil"></div>
+    <div id="wrapper">
+        <!-- jauge vert orange rouge bleu bleu -->
+        <div id="jauge" class="black_core">
+            <div id="jauge1"></div>
+            <div id="jauge2"></div>
+            <div id="jauge3"></div>
+            <div id="jauge4"></div>
+            <div id="jauge5"></div>
+        </div>
+        <div id="global_header">
+            <div id="global_header_left">
+                <img id="paprika_logo" src="/images/logo-paprika.png">
+                <div id="search">
+                    <input class="input_search" type="text" id="search_lastname" placeholder="Nom">
+                    <input class="input_search" type="text" id="search_firstname" placeholder="Prénom">
+                    <!--<input type="submit" id="input_ok" value="OK"></input>-->
+                    <span class="global_button">
+                        <a href="#" id="search_go" title="Lancer la recherche">
+                            <i class="material-icons">search</i>
+                        </a>
+                    </span>
+                    <span class="global_button">
+                        <a href="#" id="search_new" title="Annuler la recherche">
+                            <i class="material-icons">clear</i>
+                        </a>
+                    </span>
+                    <span class="global_button">
+                        <a href="#" id="appellations_selector" title="Filtrer les appellations">
+                            <i class="material-icons">filter_list</i>
+                        </a>
+                    </span>
+                    <div id="gobal_header_references_count"></div>
+                </div>
+            </div>
+            <div id="console">
+                <samp></samp>
+            </div>
+            <div id="global_header_right">
+                <div id="global_buttons_login">
+                    <span id="connected_account"></span>
+                    <span class="global_button">
+                        <a href="#" id="login_display" title="S'authentifier">
+                            <i class="material-icons">account_box</i>
+                        </a>
+                    </span>
+                    <span class="global_button">
+                        <a href="#" id="logout_display" title="Se déconnecter">
+                            <i class="material-icons">exit_to_app</i>
+                        </a>
+                    </span>
+                </div>
+                <div id="global_buttons_help">
+                    <span class="global_button" title="Documentation">
+                        <a href="http://documentation.abes.fr/aideidrefpaprika/index.html" target="_blank" id="help">
+                            <i class="material-icons">help</i>
+                        </a>
+                    </span>
+                </div>
+                <div id="global_buttons">
+                    <span class="global_button" title="Réduire la taille des autorités">
+                        <a href="#" id="ra_minimize">
+                            <i class="material-icons">unfold_less</i>
+                        </a>
+                    </span>
+                    <span class="global_button" title="Augmenter la taille des autorités">
+                        <a href="#" id="ra_maximize">
+                            <i class="material-icons">unfold_more</i>
+                        </a>
+                    </span>
+                    <span class="global_button" title="Trier les autorités de A à Z">
+                        <a href="#" id="sort_ra">
+                            <i class="material-icons">view_quilt</i>
+                        </a>
+                    </span>
+                    <span class="global_button" title="Appeler le diagnostic de Qualinka">
+                        <a href="#" id="sudoqual2_button">
+                            <i class="material-icons">lightbulb_outline</i>
+                        </a>
+                    </span>
+                    <span class="global_button" title="Qualinka2 : clusters">
+                        <a href="#" id="sudoqual2_clusters_button">
+                            <i class="material-icons">bubble_chart</i>
+                        </a>
+                    </span>
+                    <span class="global_button" title="Qualinka2 : générer un benchmark">
+                        <a href="#" id="sudoqual2_benchmark_button">
+                            <i class="material-icons">golf_course</i>
+                        </a>
+                    </span>
+                    <span class="global_button" title="Afficher le bilan & enregistrer">
+                        <a href="#" id="history_call">
+                            <i class="material-icons">history</i>
+                        </a>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div id="global_container">
+            <div class="ra" id="orphanbox">
+                <div class="header">
+                    <div>
+                        <div class="count_rc">0</div>
+                        <span>Points d'accès sans liens</span>
+                    </div>
+                    <!--<div class="dbs">
+                        <span id="sudoc_db" class="db">SUDOC</span>
+                        <span id="hal_rc_call" class="db" data-load="false">HAL</span>
+                        <span id="hal_rc_show" class="db">HAL</span>&ndash;&gt;
+                    </div>-->
+                </div>
+                <div class="rcs" id="orphanbox_rcs"></div>
+            </div>
+            <div id="ras"><div class="clear"></div></div>
+            <div class="clear"></div>
+        </div>
+        <div class="clear"></div>
+        <!-- Validation dialog -->
+        <div id="validation_dialog_box"></div>
+        <!-- History window -->
+        <!--<div id="history_dialog_box"></div>-->
+        <!--<div id="appellations_dialog" title="Sélectionner les appellations"></div>-->
+        <div id="appellations_dialog"">
+            <div>
+                <span id="ras_checked_global_count"></span><span> autorité(s)</span>
+                <span id="appellations_selector_advice"></span>
+            </div>
+        <div>
+            <span id="rcs_checked_global_count"></span><span> point(s) d'accès non liés</span>
+        </div>
+            <div id="appellation_groups">
+                <div id="sameLastname_sameFirstname" class="appellationCategory">
+                    <input id="sameLastname_sameFirstname_check" class="appellationCategory_check" type="checkbox">
+                    <label for="sameLastname_sameFirstname_check">Appellation exacte
+                        <span class="appellationCategory_references_count" id="sameLastname_sameFirstname_references_count"></span>
+                        <span><a id="sameLastname_sameFirstname_only" href="#"> (Seulement l'appellation exacte)</a></span>
+                    </label>
+                </div>
+                <div id="sameLastname_matchingInitials" class="appellationCategory">
+                    <input id="sameLastname_matchingInitials_check" class="appellationCategory_check" type="checkbox">
+                    <label for="sameLastname_matchingInitials_check">Même nom, initiales du prénom <span class="appellationCategory_references_count" id="sameLastname_matchingInitials_references_count"></label>
+                </div>
+                <div id="sameLastname_similarFirstname" class="appellationCategory">
+                    <input id="sameLastname_similarFirstname_check" class="appellationCategory_check" type="checkbox">
+                    <label for="sameLastname_similarFirstname_check">Nom identique, prénom proche <span class="appellationCategory_references_count" id="sameLastname_similarFirstname_references_count"></label>
+                </div>
+                <div id="similarLastname_sameFirstname" class="appellationCategory">
+                    <input id="similarLastname_sameFirstname_check" class="appellationCategory_check" type="checkbox">
+                    <label for="similarLastname_sameFirstname_check">Nom proche, prénom identique <span class="appellationCategory_references_count" id="similarLastname_sameFirstname_references_count"></label>
+                </div>
+                <div id="similarLastname_similarFirstname" class="appellationCategory">
+                    <input id="similarLastname_similarFirstname_check" class="appellationCategory_check" type="checkbox">
+                    <label for="similarLastname_similarFirstname_check">Nom proche, prénom proche <span class="appellationCategory_references_count" id="similarLastname_similarFirstname_references_count"></label>
+                </div>
+            </div>
+        <button id="appellations_cancel_newsearch" class="appellations_selector_button">Abandonner et lancer<br/>une nouvelle recherche</button>
+        <button id="appellations_validate" class="appellations_selector_button">Valider</button>
+    </div>
+        <div id="footer">
+            <div id="footer_top">
+                <div id="footer_about">
+                    <p><b>A propos</b></p>
+                    <p>Paprika est une application professionnelle de curation de données, dédiée au contrôle qualité des liens entre notices bibliographiques et notices d'autorité de type personne.</p>
+                    <p>Paprika utilise un service d'intelligence artificielle co-dévelopé par l'Abes et l'équipe de recherche <a href="https://team.inria.fr/graphik/" target="_blank">GraphIK (LIRMM)</a>. <a href="https://abes.fr/reseaux-idref-orcid/outils-et-services-autorites/dispositif-qualite/" target="_blank">En savoir plus.</a></p>
+                </div>
+                <div id="footer_help">
+                    <p><b>Assistance</b></p>
+                    <p>
+                        <a href="https://assistance.stp.abes.fr/" target="_blank">Guichet ABES<i>stp</i></a>
+                    </p>
+                </div>
+                <div id="footer_logos">
+                    <p>
+                        <a href="http://www.abes.fr/" target="_blank">
+                            <img src="/images/abes-blanc-stxt-95x61.png" title="ABES" alt="ABES">
+                        </a>
+                        <a href="http://www.enseignementsup-recherche.gouv.fr/" target="_blank" rel="nofollow">
+                            <img src="/images/marianne-90x60.png" title="Ministère de l'enseignement supérieur et de la recherche" alt="Logo MESRI">
+                        </a>
+                    </p>
+                </div>
+            </div>
+            <div id="footer_bottom">
+                <p><a href="https://abes.fr/pages-donnees-personnelles/paprika.html" target="_blank">Données personnelles</a> | <a href="https://abes.fr/pages-cgu/conditions-generales-utilisation-sites-abes.html
+" target="_blank">CGU</a> | <a href="https://abes.fr/pages-mentions-legales/paprika.html
+" target="_blank">Mentions légales</a> | <a href="https://abes.fr/pages-accessibilite/paprika.html
+" target="_blank">Accessibilité numérique</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

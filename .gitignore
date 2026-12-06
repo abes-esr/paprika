@@ -1,0 +1,12 @@
+node_modules/
+tmp/
+.env
+.vscode/
+debug.log
+.idea/
+dist/
+dist-*/
+tests/e2e/results/
+tests/e2e/report/
+.claude
+CLAUDE.md

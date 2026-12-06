@@ -1,0 +1,9 @@
+Dockerfile
+docker-compose.*
+.git
+dist/
+dist-*/
+tests/
+node_modules/
+README.md
+.env

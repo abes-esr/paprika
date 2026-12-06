@@ -1,0 +1,14 @@
+version: '3.4'
+
+services:
+
+  paprika:
+    container_name: paprika
+    image: abes/paprika:2.2.1
+    environment:
+      PAPRIKA_ENV: ${PAPRIKA_ENV}
+    tty: true         # to have nice debug(...) outputs
+    stdin_open: true  # to be able to use CTRL+C to stop the debug
+    ports:
+      - 80:80
+    restart: unless-stopped

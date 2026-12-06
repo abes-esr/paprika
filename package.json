@@ -1,0 +1,61 @@
+{
+  "name": "paprika",
+  "version": "2.2.1",
+  "description": "Paprika permet l'alignement d'autorités via une interface graphique",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "artifactory": {
+    "artifactId": "paprika",
+    "groupId": "fr.abes.qualinca"
+  },
+  "dependencies": {
+    "@fontsource/roboto-mono": "^5.3.0",
+    "@fontsource/roboto-slab": "^5.3.0",
+    "file-saver": "^2.0.5",
+    "jquery": "^3.7.1",
+    "jquery-toast-plugin": "^1.3.2",
+    "jquery-ui-dist": "^1.13.3",
+    "js-levenshtein": "^1.1.6",
+    "material-icons": "^1.13.14"
+  },
+  "devDependencies": {
+    "@babel/core": "^8.1.0",
+    "@babel/preset-env": "^8.0.7",
+    "@playwright/test": "1.64.1",
+    "babel-loader": "^10.1.1",
+    "copy-webpack-plugin": "^14.0.0",
+    "css-loader": "^7.1.5",
+    "css-minimizer-webpack-plugin": "^8.0.0",
+    "html-webpack-plugin": "^5.6.8",
+    "jsdom": "^31.0.1",
+    "mini-css-extract-plugin": "^2.10.2",
+    "terser-webpack-plugin": "^5.6.1",
+    "vitest": "^5.1.2",
+    "webpack": "^5.112.2",
+    "webpack-cli": "^7.3.1",
+    "webpack-dev-server": "^6.1.0",
+    "webpack-merge": "^6.0.1"
+  },
+  "scripts": {
+    "dev": "webpack serve --open --config webpack.local.js",
+    "build-dev": "webpack --config webpack.dev.js",
+    "build-test": "webpack --config webpack.test.js",
+    "build-prod": "webpack --config webpack.prod.js",
+    "build-all": "npm run build-dev & npm run build-test & npm run build-prod",
+    "test": "vitest run",
+    "test-watch": "vitest",
+    "test:e2e": "webpack --config webpack.local.js && playwright test",
+    "demo": "webpack --config webpack.demo.js && node scripts/demo.mjs",
+    "insertversion": "node scripts/insertversion.js",
+    "version": "npm run insertversion && git add README.md docker-compose*.yml",
+    "postversion": "git push && git push --tags"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/abes-esr/paprika.git"
+  },
+  "author": "Yann Nicolas",
+  "license": "CECILL-2.1"
+}
