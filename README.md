@@ -260,7 +260,7 @@ The interface tests replay recorded web service responses and fail if anything i
 The Docker image builds the three environments (dev, test, prod) and serves them as static files with Apache httpd. The image is not published: build it locally.
 
 ```
-docker build -t abes/paprika:2.2.1 .
+docker build -t abes/paprika:2.2.2 .
 ```
 
 Then run it, for instance with docker compose:

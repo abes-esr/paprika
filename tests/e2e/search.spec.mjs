@@ -73,6 +73,18 @@ test.describe('Recherche', () => {
         expect((await logo.boundingBox()).width).toBeLessThanOrEqual(25);
     });
 
+    test('détail d\'une autorité : un nom long ne recouvre pas le pense-bête', async ({ page }) => {
+        await page.setViewportSize({ width: 900, height: 900 });    // narrow : the name wraps
+        await search(page, 'texier', 'louis');
+
+        await ra(page, '254167195').locator('.ra_detail_button').click();
+
+        const name = await page.locator('#idref254167195_detail .reference_detail_appellation').boundingBox();
+        const hint = await page.locator('#idref254167195_ra_hint_detail').boundingBox();
+        expect(name.height).toBeGreaterThan(40);    // two lines at least
+        expect(name.y + name.height).toBeLessThanOrEqual(hint.y);
+    });
+
     test('détail d\'une autorité : informations agrégées de ses points d\'accès', async ({ page }) => {
         await search(page, 'texier', 'louis');
 

@@ -1,6 +1,6 @@
 {
   "name": "paprika",
-  "version": "2.2.1",
+  "version": "2.2.2",
   "description": "Paprika permet l'alignement d'autorités via une interface graphique",
   "private": true,
   "engines": {

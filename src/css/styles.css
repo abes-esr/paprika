@@ -1012,7 +1012,7 @@ a.record_link img {
 
 .reference_detail_appellation {
     font-size: 150%;
-    height: 5%;
+    min-height: 5%;     /* a long name wraps without covering the hint below */
     /*margin-bottom: 10px;*/
 }
 
